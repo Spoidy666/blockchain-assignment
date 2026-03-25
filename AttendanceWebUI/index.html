@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    <div class="background-shape shape-3"></div>
+
+    <div class="app-container">
+        <header>
+            <h1>Attendance System</h1>
+            <p>Decentralized Student Tracking on Blockchain</p>
+            <div class="wallet-section">
+                <button id="connectWalletBtn" class="btn primary">Connect Wallet</button>
+                <div id="walletAddress" class="wallet-address">Not connected</div>
+            </div>
+            <div class="contract-setup">
+                <input type="text" id="contractAddress" placeholder="Paste Deployed Contract Address Here..."
+                    class="input-field">
+            </div>
+        </header>
+
+        <main class="grid-container">
+            <!-- Add Student -->
+            <div class="card glass">
+                <h2>Add Student</h2>
+                <div class="form-group">
+                    <input type="number" id="newStudentId" placeholder="Student ID" class="input-field">
+                    <input type="text" id="newStudentName" placeholder="Student Name" class="input-field">
+                    <button id="addStudentBtn" class="btn secondary">Add Student</button>
+                    <div id="addStudentResult" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Mark Attendance -->
+            <div class="card glass">
+                <h2>Mark Attendance</h2>
+                <div class="form-group">
+                    <input type="number" id="markStudentId" placeholder="Student ID" class="input-field">
+                    <input type="date" id="markDate" class="input-field">
+                    <button id="markAttendanceBtn" class="btn secondary">Mark Present</button>
+                    <div id="markAttendanceResult" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Check Attendance -->
+            <div class="card glass">
+                <h2>Check Attendance</h2>
+                <div class="form-group">
+                    <input type="number" id="checkStudentId" placeholder="Student ID" class="input-field">
+                    <input type="date" id="checkDate" class="input-field">
+                    <button id="checkAttendanceBtn" class="btn secondary">Check</button>
+                    <div id="checkAttendanceResult" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Get Student Details -->
+            <div class="card glass">
+                <h2>Student Details</h2>
+                <div class="form-group">
+                    <input type="number" id="getStudentId" placeholder="Student ID" class="input-field">
+                    <button id="getStudentBtn" class="btn secondary">Get Details</button>
+                    <div id="getStudentResult" class="result details-box"></div>
+                </div>
+            </div>
+
+            <!-- View All Students -->
+            <div class="card glass" style="grid-column: 1 / -1;">
+                <h2>All Students</h2>
+                <div class="form-group">
+                    <button id="viewAllStudentsBtn" class="btn secondary">Load Students</button>
+                    <div id="allStudentsResult" class="result details-box" style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--glass-border);">
+                                    <th style="padding: 0.75rem 0.5rem; text-align: left; color: var(--text-muted);">ID</th>
+                                    <th style="padding: 0.75rem 0.5rem; text-align: left; color: var(--text-muted);">Name</th>
+                                    <th style="padding: 0.75rem 0.5rem; text-align: left; color: var(--text-muted);">Attendance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Rows injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
